@@ -2,8 +2,11 @@ import { useState, useEffect } from 'react';
 import { io } from 'socket.io-client';
 import { QRCodeSVG } from 'qrcode.react'; // Phase 1: QR Code Import
 
+// Dynamically set the backend URL (Vercel will use the environment variable, local will use localhost)
+const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000';
+
 // Connect to the real-time socket server
-const socket = io('http://localhost:5000');
+const socket = io(BACKEND_URL);
 
 function App() {
   // App State
@@ -26,7 +29,7 @@ function App() {
   const currentUsername = userDetails?.username || 'User';
 
   const fetchUrls = () => {
-    fetch(`http://localhost:5000/api/urls?userId=${currentUserId || ''}`)
+    fetch(`${BACKEND_URL}/api/urls?userId=${currentUserId || ''}`)
       .then(res => res.json())
       .then(data => setUrls(data))
       .catch(err => console.error(err));
@@ -44,7 +47,7 @@ function App() {
     const endpoint = isLogin ? '/api/login' : '/api/register';
     const bodyData = isLogin ? { email, password } : { username: usernameInput, email, password };
 
-    const res = await fetch(`http://localhost:5000${endpoint}`, {
+    const res = await fetch(`${BACKEND_URL}${endpoint}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(bodyData)
@@ -69,7 +72,7 @@ function App() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const res = await fetch('http://localhost:5000/api/shorten', {
+    const res = await fetch(`${BACKEND_URL}/api/shorten`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       // Send all new fields to the backend

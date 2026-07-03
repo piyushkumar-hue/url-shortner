@@ -25,12 +25,14 @@ const app = express();
 const server = http.createServer(app);
 const io = new Server(server, {
   cors: {
-    origin: "http://localhost:5173", // Allow your React app to connect
+    origin: ["http://localhost:5173", "https://linksnap-roan.vercel.app"],
     methods: ["GET", "POST"]
   }
 });
 
-app.use(cors()); 
+app.use(cors({
+    origin: ["http://localhost:5173", "https://linksnap-roan.vercel.app"]
+}));
 app.use(express.json()); 
 
 // 3. Listen for connections
